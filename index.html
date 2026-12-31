@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17376d">
+  <meta name="description" content="Un gioco di Mate Matica per scoprire il valore posizionale dei grandi numeri.">
+  <title>La Casa dei Grandi Numeri</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    .privacy-footer {
+      padding: 18px 16px 24px;
+      text-align: center;
+    }
+
+    .privacy-link {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      opacity: .8;
+    }
+
+    .privacy-dialog {
+      box-sizing: border-box;
+      width: min(680px, calc(100% - 32px));
+      max-height: min(82vh, 760px);
+      padding: 28px;
+      border: 0;
+      border-radius: 20px;
+      color: #17233f;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+    }
+
+    .privacy-dialog::backdrop {
+      background: rgba(7, 17, 40, .72);
+      backdrop-filter: blur(3px);
+    }
+
+    .privacy-dialog h2 { margin: 0 42px 18px 0; }
+    .privacy-dialog p { line-height: 1.55; }
+    .privacy-dialog a { color: #17376d; }
+    .privacy-dialog .dialog-close { position: absolute; top: 14px; right: 16px; }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand"><span>✦</span> MATE MATICA</div>
+    <button id="collectionBtn" class="collection-button" type="button" aria-label="Apri la collezione">
+      Carte <span id="cardCount">0/5</span>
+    </button>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section id="introScreen" class="screen active" aria-labelledby="introTitle">
+      <div class="intro-copy">
+        <p class="eyebrow">MISSIONE: VALORE POSIZIONALE</p>
+        <h1 id="introTitle">La Casa dei<br><span>Grandi Numeri</span></h1>
+        <div class="speech">
+          <p>Ciao! Io sono Mate. In un numero, ogni cifra assume un valore diverso in base al posto che occupa.</p>
+          <p>Supera le quattro stanze: a ogni tappa scoprirai un nuovo segreto. Alla fine mi aiuterai a trasformarmi in Matica!</p>
+        </div>
+        <button id="startBtn" class="primary" type="button">Entra nella prima stanza <span>→</span></button>
+      </div>
+      <div class="intro-visual">
+        <div class="number-orbit" aria-hidden="true"><b>5</b><i>hk</i><i>dak</i><i>uk</i><i>h</i><i>da</i><i>u</i></div>
+        <img src="mate.png" alt="Mate, una giovane esploratrice della matematica">
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen" aria-live="polite">
+      <div class="mission-head">
+        <div>
+          <p id="roomEyebrow" class="eyebrow"></p>
+          <h2 id="roomTitle"></h2>
+        </div>
+        <div id="progressDots" class="progress-dots" aria-label="Avanzamento"></div>
+      </div>
+      <div class="game-card">
+        <div class="mate-guide"><img src="mate.png" alt=""><p id="instruction"></p></div>
+        <div id="questionArea" class="question-area"></div>
+        <div id="feedback" class="feedback" role="status"></div>
+        <button id="checkBtn" class="primary" type="button">Controlla</button>
+      </div>
+    </section>
+
+    <section id="secretScreen" class="screen" aria-live="polite">
+      <div class="secret-panel">
+        <div class="secret-lock">✦</div>
+        <p class="eyebrow">SEGRETO SBLOCCATO</p>
+        <h2 id="secretTitle"></h2>
+        <p id="secretText"></p>
+        <div id="secretExample" class="place-table"></div>
+        <button id="nextRoomBtn" class="primary" type="button">Apri la prossima stanza <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="finalScreen" class="screen" aria-live="polite">
+      <div id="transformation" class="transformation">
+        <div class="magic-rings" aria-hidden="true"></div>
+        <img id="mateTransform" src="mate.png" alt="Mate">
+        <img id="maticaTransform" src="matica.png" alt="Matica">
+        <div class="magic-flash" aria-hidden="true"></div>
+      </div>
+      <div class="final-copy">
+        <p class="eyebrow">MISSIONE COMPIUTA</p>
+        <h2>Hai risvegliato Matica!</h2>
+        <p>Ora fai girare la ruota e conquista una carta della collezione.</p>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <div id="wheel" class="wheel" aria-label="Ruota delle sorprese">
+            <b style="--a:36deg">1</b><b style="--a:108deg">2</b><b style="--a:180deg">3</b><b style="--a:252deg">4</b><b style="--a:324deg">5</b>
+            <span class="wheel-center">✦</span>
+          </div>
+        </div>
+        <button id="spinBtn" class="primary gold" type="button">Gira la ruota</button>
+      </div>
+    </section>
+
+    <section id="prizeScreen" class="screen" aria-live="polite">
+      <div class="prize-layout">
+        <div>
+          <p class="eyebrow">NUOVA CARTA CONQUISTATA</p>
+          <h2 id="prizeTitle"></h2>
+          <p id="prizeMotto"></p>
+          <p id="prizeStatus" role="status"></p>
+          <div class="prize-actions">
+            <button id="downloadBtn" class="primary" type="button">Scarica la carta</button>
+            <button id="playAgainBtn" class="secondary" type="button">Gioca ancora</button>
+          </div>
+        </div>
+        <canvas id="cardCanvas" width="720" height="1000" aria-label="Carta premio"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="collectionDialog">
+    <button id="closeCollection" class="dialog-close" type="button" aria-label="Chiudi">×</button>
+    <p class="eyebrow">LA TUA COLLEZIONE</p>
+    <h2>Carte di Matica</h2>
+    <p>Le carte restano salvate su questo dispositivo.</p>
+    <div id="collectionGrid" class="collection-grid"></div>
+    <p><button id="resetBtn" class="secondary" type="button">Ricomincia la collezione</button></p>
+  </dialog>
+
+  <footer class="privacy-footer">
+    <button class="privacy-link" type="button" onclick="document.getElementById('privacyDialog').showModal()">
+      Informativa privacy
+    </button>
+  </footer>
+
+  <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
+    <form method="dialog">
+      <button class="dialog-close" type="submit" aria-label="Chiudi">×</button>
+    </form>
+    <h2 id="privacyTitle">Informativa privacy</h2>
+    <p>Questa attività didattica non richiede registrazione e non raccoglie né trasmette all’autrice nomi, indirizzi email, risposte, punteggi o altri dati personali degli utenti.</p>
+    <p>Le informazioni relative alle carte conquistate e ai quesiti già proposti sono memorizzate esclusivamente nel dispositivo dell’utente mediante funzionalità tecniche del browser. Possono essere eliminate cancellando i dati di navigazione relativi al sito.</p>
+    <p>L’attività è ospitata tramite GitHub Pages. Durante la navigazione GitHub può trattare dati tecnici, come indirizzo IP, tipo di dispositivo, data e ora di accesso, secondo la propria <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">informativa privacy</a>.</p>
+    <p>Per informazioni relative ai contenuti dell’attività: <a href="mailto:claudiabartoli77@libero.it">claudiabartoli77@libero.it</a>.</p>
+  </dialog>
+
+  <script src="banca.js?v=2"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>
